@@ -358,11 +358,11 @@
   function participantsRows(x) {
     const AK = ATTITUDES.map((q) => q.k), RK = [];
     REFLECT.forEach((q) => { if (q.items) q.items.forEach((it) => RK.push([q.k, it.k])); else RK.push([q.k, null]); });
-    const rows = [['college', 'class', 'team', 'participant', 'initials', 'pre_at'].concat(AK.map((k) => 'pre_' + k), ['initial_position', 'post_at'], AK.map((k) => 'post_' + k), ['reflect_at'], RK.map((r) => 'reflect_' + (r[1] || r[0])), ['ai_level'])];
+    const rows = [['college', 'class', 'team', 'participant', 'initials', 'pre_at'].concat(AK.map((k) => 'pre_' + k), ['initial_position', 'post_at'], AK.map((k) => 'post_' + k), ['reflect_at'], RK.map((r) => 'reflect_' + (r[1] || r[0])), ['reflect_feel_text', 'reflect_think_text', 'ai_level'])];
     (x.teams || []).forEach((t) => (t.members || []).filter((m) => m.consent === 'research').forEach((m) => {
       const pre = m.pre || {}, post = m.post || {}, rf = m.reflect || {};
       rows.push([collegeOf(t.className), classOf(t.className), t.code, m.code, m.initials || '', pre.at || ''].concat(AK.map((k) => pre[k] ?? ''), [(m.initial || {}).text || '', post.at || ''], AK.map((k) => post[k] ?? ''), [rf.at || ''],
-        RK.map((r) => { const v = rf[r[0]]; return r[1] ? (v && typeof v === 'object' ? (v[r[1]] ?? '') : '') : (v && typeof v === 'object' ? '' : (v ?? '')); }), [(m.reflectAI || {}).level ?? '']));
+        RK.map((r) => { const v = rf[r[0]]; return r[1] ? (v && typeof v === 'object' ? (v[r[1]] ?? '') : '') : (v && typeof v === 'object' ? '' : (v ?? '')); }), [typeof rf.feel === 'string' ? rf.feel : '', typeof rf.think === 'string' ? rf.think : '', (m.reflectAI || {}).level ?? '']));
     }));
     return rows;
   }
