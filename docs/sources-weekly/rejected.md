@@ -39,3 +39,11 @@
 | 2026-11-29 | Marescaux, Olafsen & Kujanpää (2026). Managerial need support and employee need crafting. Motivation and Emotion | https://doi.org/10.1007/s11031-026-10290-x | לא עמד בסף: גודל המדגם לא מדווח בתקציר; באותו תחום נבחר Nyfoudi2026 |
 | 2026-11-29 | de los Reyes, Goel & Chung (2026). Resilience as metaphor: minoritised higher education academics. Higher Education Research & Development | https://doi.org/10.1080/07294360.2026.2743013 | לא עמד בסף: מדגם קטן (26 ו-6); באותו תחום נבחר Kassem2026 |
 | 2026-11-29 | Lochten et al. (2026). The dynamics of team reflexivity: time-intensive longitudinal study. Journal of Workplace Learning | https://doi.org/10.1108/jwl-11-2025-0415 | לא עמד בסף: 12 צוותי פרויקט בלבד, רחוק מהכלים |
+| 2026-12-06 | Hazan-Liran & Walter (2026), Armed Forces & Society | https://doi.org/10.1177/0095327X261481443 | לא אומת: המאמר הוסר זמנית לתיקון אצל המו"ל |
+| 2026-12-06 | Kharroubi & Ballout (2026), BMC Psychology | https://doi.org/10.1186/s40359-026-05474-6 | לא עמד בסף: מחקר חתך באוניברסיטה אחת, 222 משיבים |
+| 2026-12-06 | Piatak & Jensen (2026), Public Management Review | https://doi.org/10.1080/14719037.2026.2738179 | לא עמד בסף: ניסוי סקר קטן (409) בהקשר אמריקאי |
+| 2026-12-06 | Babaei Balderlou & Shakya (2026), Journal of Economic Education | https://doi.org/10.1080/00220485.2026.2695361 | לא עמד בסף: הקצאה של ארבע כיתות בלבד, קשר עקיף לכלים |
+| 2026-12-06 | Trincado Munoz et al. (2026), Group Dynamics | https://doi.org/10.1037/gdn0000259 | לא עמד בסף: צוותי סטודנטים בסימולציה עסקית, קשר עקיף |
+| 2026-12-06 | Jämsen et al. (2026), International Journal of Business Communication | https://doi.org/10.1177/23294884261494517 | לא עמד בסף: תשובות פתוחות בסקר מתקופת הקורונה, בלי ממצא מעשי חדש |
+| 2026-12-06 | Ulutaş et al. (2026), Educational Management Administration & Leadership | https://doi.org/10.1177/17411432261483840 | לא עמד בסף: מחקר מקרה בטורקיה שחופף למקורות קיימים על מנהיגות בית ספר במשבר |
+| 2026-12-06 | Midbar Alter & Marey-Sarwan (2026), Children & Society | https://doi.org/10.1111/chso.70097 | לא עמד בסף: עוסק בהבנה מוסרית של ילדים, בלי השלכה ישירה לכלים |
