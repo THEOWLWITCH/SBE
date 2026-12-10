@@ -301,6 +301,8 @@ test('צוותים מוכנים: 7 צוותים לכל כיתה, קוד של 3 �
   assert.equal(r3.made.length, 22); assert.equal(r3.made[21], '2322');
   const [s15] = await E.run('p.teamJoin', { code: c3.code, tcode: '2322', name: 'א.ב' });
   assert.equal(s15, 200, 'four-digit team code');
+  const [sn] = await E.run('p.teamJoin', { code: c3.code, tcode: '2321', name: 'צוות 21' });
+  assert.equal(sn, 400, 'a team name is not initials');
   const [sc] = await E.run('f.teamsMake', { id: E.A.id, classId: E.c2.id, college: '1', cls: '1', n: 7 }, { token: 'T1' });
   assert.equal(sc, 409, 'code of another class');
   const [sj, rj] = await E.run('p.teamJoin', { code: E.c1.code, tcode: '113', name: 'י.ש' });

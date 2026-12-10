@@ -406,6 +406,8 @@ export async function handleCredibility(store, body, { who, fetchImpl, resolve }
         if (!t || t.classId !== r.c) throw new CrdError('קוד הצוות לא נמצא בכיתה הזו', 404);
         // מי שמצטרף/ת עם ראשי התיבות שלו/ה ועוד לא ברשימת הצוות נוסף/ה אליה (בצוות מוכן מראש הרשימה מתחילה ריקה)
         const nm = String(d.name || '').trim().slice(0, 80);
+        // ראשי התיבות הם מה שמזהה את המשתתף/ת בתוך הצוות, לצד קוד הצוות (10/12/2026). שם הצוות או מספר לא מתקבלים במקומם
+        if (/^\s*(צוות|קבוצה)(\s|\d|$)|^\s*\d+\s*$/.test(nm)) throw new CrdError('אפשר לכתוב כאן את ראשי התיבות שלך (למשל: י.ש), ולא את שם הצוות או המספר שלו');
         const norm = (x) => String(x || '').replace(/[\s.'"״׳-]/g, '');
         const t2 = await mutate(store, 'crt:' + a.id + ':' + t.id, (t) => {
           t.keyHash = t.keyHash || hash(key); (t.keys = t.keys || []).push(hash(key)); t.keys = t.keys.slice(-30);
