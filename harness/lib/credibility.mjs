@@ -23,7 +23,7 @@ const M = require('../../app/lib/credibility-model.js');
 
 export const CRD_JOIN_PAGE = 'credibility-join.html';
 const KEEP_DAYS = 400;
-const LIM = { mine: 80, classes: 12, teams: 15, members: 8, checks: 12, chat: 80, ext: 20, files: 40, text: 3000, long: 8000 };
+const LIM = { mine: 80, classes: 12, teams: 25, members: 8, checks: 12, chat: 80, ext: 20, files: 40, text: 3000, long: 8000 };
 const FILE_KINDS = [
   { re: /^(image\/(png|jpeg|webp|gif)|application\/pdf|text\/plain)$/, max: 3_000_000, t: '3 מגה' },
   { re: /^audio\/(mpeg|mp3|mp4|x-m4a|m4a|aac|ogg|wav|x-wav|webm)$/, max: 6_000_000, t: '6 מגה' },
@@ -367,7 +367,7 @@ export async function handleCredibility(store, body, { who, fetchImpl, resolve }
     // רק בפעילות פתוחה, לא בפעילות בדיקה, ורק כשהקוד שייך לכיתה אחת בלבד
     if (op === 'p.findTeam') {
       const tc = String(d.tcode || '').trim();
-      if (!/^([1-9]{3}|[1-9]{2}1[0-5])$/.test(tc)) throw new CrdError('קוד הצוות לא נמצא. אפשר לבדוק את המספר שוב', 404);
+      if (!/^([1-9]{3}|[1-9]{2}(1[0-9]|2[0-5]))$/.test(tc)) throw new CrdError('קוד הצוות לא נמצא. אפשר לבדוק את המספר שוב', 404);
       const keys = (await store.list('crtc:', { keysOnly: true })).map((r) => r.key || r).filter((k) => String(k).endsWith(':' + tc));
       const hits = [];
       for (const k of keys) {
@@ -401,11 +401,13 @@ export async function handleCredibility(store, body, { who, fetchImpl, resolve }
       const key = randomBytes(24).toString('hex');
       if (op === 'p.teamJoin') {
         const tc = String(d.tcode || '').toUpperCase().trim();
-        const id = /^([A-Z0-9]{6}|[1-9]{3}|[1-9]{2}1[0-5])$/.test(tc) ? await store.get('crtc:' + a.id + ':' + tc) : null;
+        const id = /^([A-Z0-9]{6}|[1-9]{3}|[1-9]{2}(1[0-9]|2[0-5]))$/.test(tc) ? await store.get('crtc:' + a.id + ':' + tc) : null;
         const t = id ? await store.get('crt:' + a.id + ':' + id.t) : null;
         if (!t || t.classId !== r.c) throw new CrdError('קוד הצוות לא נמצא בכיתה הזו', 404);
         // מי שמצטרף/ת עם ראשי התיבות שלו/ה ועוד לא ברשימת הצוות נוסף/ה אליה (בצוות מוכן מראש הרשימה מתחילה ריקה)
         const nm = String(d.name || '').trim().slice(0, 80);
+        // ראשי התיבות הם מה שמזהה את המשתתף/ת בתוך הצוות, לצד קוד הצוות (10/12/2026). שם הצוות או מספר לא מתקבלים במקומם
+        if (/^\s*(צוות|קבוצה)(\s|\d|$)|^\s*\d+\s*$/.test(nm)) throw new CrdError('אפשר לכתוב כאן את ראשי התיבות שלך (למשל: י.ש), ולא את שם הצוות או המספר שלו');
         const norm = (x) => String(x || '').replace(/[\s.'"״׳-]/g, '');
         const t2 = await mutate(store, 'crt:' + a.id + ':' + t.id, (t) => {
           t.keyHash = t.keyHash || hash(key); (t.keys = t.keys || []).push(hash(key)); t.keys = t.keys.slice(-30);
